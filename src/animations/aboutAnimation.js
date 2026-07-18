@@ -3,40 +3,67 @@ import { gsap } from "./gsapSetup";
 export const animateAbout = (container) => {
   const q = gsap.utils.selector(container);
 
+  // Main scroll reveal timeline
   const tl = gsap.timeline({
     scrollTrigger: {
       trigger: container,
       start: "top 75%",
-      end: "top 30%",
-      toggleActions: "play none none reverse",
+      end: "top 20%",
+      scrub: 1,
     },
   });
 
   tl.from(q(".about-label"), {
     opacity: 0,
     y: 30,
-    duration: 0.6,
+  })
+
+    .from(q(".about-word"), {
+      opacity: 0,
+      y: 40,
+      stagger: 0.08,
+      ease: "power3.out",
+    })
+
+    .from(q(".about-text"), {
+      opacity: 0,
+      y: 40,
+    });
+
+  // Stats parallax
+  gsap.to(q(".about-stat"), {
+    y: -40,
+    ease: "none",
+    stagger: 0.1,
+    scrollTrigger: {
+      trigger: container,
+      start: "top bottom",
+      end: "bottom top",
+      scrub: 1,
+    },
   });
 
- tl.from(q(".about-word"), {
-  opacity: 0,
-  y: 40,
-  stagger: 0.08,
-  duration: 0.6,
-  ease: "power3.out",
-});
-
-  tl.from(q(".about-text"), {
-    opacity: 0,
-    y: 40,
-    duration: 0.8,
-  });
-
-  tl.from(q(".about-stat"), {
-    opacity: 0,
-    y: 50,
-    scale: 0.9,
+  // Gray words gradually become white
+  gsap.to(q(".about-word.text-gray-500"), {
+    color: "#ffffff",
     stagger: 0.15,
-    duration: 0.6,
+    scrollTrigger: {
+      trigger: container,
+      start: "top 60%",
+      end: "top 20%",
+      scrub: 1,
+    },
+  });
+
+  // Heading parallax
+  gsap.to(q(".about-heading"), {
+    y: -80,
+    ease: "none",
+    scrollTrigger: {
+      trigger: container,
+      start: "top bottom",
+      end: "bottom top",
+      scrub: 1,
+    },
   });
 };

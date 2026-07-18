@@ -10,11 +10,7 @@ function About() {
   }, { scope: aboutRef });
 
   return (
-    <section
-      ref={aboutRef}
-      id="about"
-      className="min-h-screen bg-[#0A0A0A] text-white px-8 lg:px-20 py-32"
-    >
+    <section ref={aboutRef} id="about" className="min-h-screen bg-[#0A0A0A] text-white px-8 lg:px-20 py-32">
       <div className="max-w-7xl mx-auto">
 
         <p className="about-label text-blue-400 tracking-[0.3em] uppercase text-sm">
