@@ -39,7 +39,7 @@ function Hero() {
             </p>
 
             <div className=" hero-buttons mt-10 flex flex-wrap gap-5">
-
+              
               <a
                 href="#projects"
                 className="px-8 py-4 rounded-full bg-white text-black font-semibold transition duration-300 hover:scale-105"

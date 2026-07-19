@@ -8,102 +8,129 @@ export const animateProjects = (container) => {
 
   // Initial state
   gsap.set(cards, {
-    y: 180,
-    scale: 0.85,
     opacity: 0,
+    scale: 0.8,
+    y: 120,
     rotation: 0,
+    zIndex: 1,
   });
 
   const tl = gsap.timeline({
     scrollTrigger: {
       trigger: container,
       start: "top top",
-      end: "+=4000",
+      end: "+=3500",
       scrub: 1,
       pin: true,
     },
   });
 
   // Title enters
-  tl.from(sectionTitle, {
-    opacity: 0,
-    y: 80,
-    duration: 1,
-  });
+ tl.from(sectionTitle, {
+  opacity: 0,
+  y: 80,
+  duration: 1.2,
+  ease: "power3.out",
+});
 
-  // PROJECT 1
-  tl.to(cards[0], {
-    opacity: 1,
-    y: 100,
-    scale: 1,
-    duration: 1,
-    ease: "power3.out",
-  });
+tl.to({}, {
+  duration: 0.5,
+});
 
-  // Project 1 expands
-  tl.to(cards[0], {
-    scale: 1.15,
-    duration: 1,
-  });
+  // PROJECT 1 ENTERS
+tl.to(cards[0], {
+  opacity: 1,
+  y: 80,
+  scale: 0.85,
+  duration: 1,
+  ease: "power3.out",
+})
 
-  // Project 1 exits
-  tl.to(cards[0], {
-    x: -700,
-    rotation: -12,
-    opacity: 0,
-    duration: 1,
-  });
+.to(cards[0], {
+  scale: 1,
+  y: 100,
+  duration: 1,
+  ease: "power2.inOut",
+})
 
-  // PROJECT 2
-  tl.to(cards[1], {
-    opacity: 1,
-    y: 100,
-    scale: 1,
-    duration: 1,
-  });
+// PROJECT 1 EXITS
+.to(cards[0], {
+  y: -120,
+  scale: 1.15,
+  opacity: 0,
+  duration: 1,
+  ease: "power3.in",
+});
 
-  tl.to(cards[1], {
-    scale: 1.15,
-    duration: 1,
-  });
+ // PROJECT 2 ENTERS
+tl.to(cards[1], {
+  opacity: 1,
+  y: 80,
+  scale: 0.85,
+  duration: 1,
+  ease: "power3.out",
+})
 
-  tl.to(cards[1], {
-    x: 700,
-    rotation: 12,
-    opacity: 0,
-    duration: 1,
-  });
+.to(cards[1], {
+  scale: 1,
+  y: 100,
+  duration: 1,
+  ease: "power2.inOut",
+})
 
-  // PROJECT 3
-  tl.to(cards[2], {
-    opacity: 1,
-    y: 100,
-    scale: 1,
-    duration: 1,
-  });
+// PROJECT 2 EXITS
+.to(cards[1], {
+  y: -120,
+  scale: 1.15,
+  opacity: 0,
+  duration: 1,
+  ease: "power3.in",
+});
 
-  tl.to(cards[2], {
-    scale: 1.15,
-    duration: 1,
-  });
+  // =====================
+// PROJECT 3
+// =====================
 
-  tl.to(cards[2], {
-    x: -700,
-    rotation: -12,
-    opacity: 0,
-    duration: 1,
-  });
+tl.to(cards[2], {
+  opacity: 1,
+  y: 80,
+  scale: 0.85,
+  duration: 1,
+  ease: "power3.out",
+})
 
-  // PROJECT 4
-  tl.to(cards[3], {
-    opacity: 1,
-    y: 100,
-    scale: 1,
-    duration: 1,
-  });
+.to(cards[2], {
+  scale: 1,
+  y: 100,
+  duration: 1,
+  ease: "power2.inOut",
+})
 
-  tl.to(cards[3], {
-    scale: 1.15,
-    duration: 1,
-  });
+// PROJECT 3 EXITS
+
+.to(cards[2], {
+  y: -120,
+  scale: 1.15,
+  opacity: 0,
+  duration: 1,
+  ease: "power3.in",
+});
+ // =====================
+// PROJECT 4
+// =====================
+
+tl.to(cards[3], {
+  opacity: 1,
+  y: 80,
+  scale: 0.85,
+  duration: 1,
+  ease: "power3.out",
+})
+
+.to(cards[3], {
+  scale: 1,
+  y: 100,
+  duration: 1,
+  ease: "power2.inOut",
+});
 };

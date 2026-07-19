@@ -16,7 +16,7 @@ function Projects() {
             id="projects"
             className="projects-section relative bg-[#0A0A0A] text-white"
         >
-            <div className="projects-sticky h-screen sticky top-0 overflow-hidden">
+            <div className="projects-sticky h-screen sticky top-0 overflow-hidden [perspective:1200px]">
 
                 <div className="absolute top-16 left-8 lg:left-20 z-20">
                     <p className="text-blue-400 tracking-[0.3em] uppercase text-sm">
@@ -50,6 +50,17 @@ function Projects() {
                             overflow-hidden
                         "
                     >
+                        {/* PROJECT GLOW */}
+                        <div
+                            className={`project-glow project-glow-${index} absolute inset-[-30%] opacity-0 blur-3xl pointer-events-none ${index === 0
+                                    ? "bg-blue-500/20"
+                                    : index === 1
+                                        ? "bg-purple-500/20"
+                                        : index === 2
+                                            ? "bg-emerald-500/20"
+                                            : "bg-orange-500/20"
+                                }`}
+                        />
 
                         {/* BACKGROUND OVERLAY */}
                         <div className="absolute inset-0 rounded-3xl overflow-hidden pointer-events-none">
